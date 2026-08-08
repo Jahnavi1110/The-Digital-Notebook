@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Digital Notebook — a focused, interactive study space." />
+    <meta name="theme-color" content="#5b7cfa" />
+    <title>The Digital Notebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand-wrap">
+          <button class="brand" data-view-target="dashboard" aria-label="Go to dashboard">
+            <span class="brand-mark">D</span>
+            <span class="brand-name"><strong>digital</strong><em>notebook</em></span>
+          </button>
+          <button class="icon-button close-menu" id="close-menu" aria-label="Close menu">×</button>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-item active" data-view-target="dashboard"><span>⌂</span> Dashboard</button>
+          <button class="nav-item" data-view-target="subjects"><span>▦</span> My subjects</button>
+          <button class="nav-item" data-view-target="planner"><span>◴</span> Study plan</button>
+        </nav>
+
+        <button class="sidebar-collapse" data-action="toggle-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><span>‹</span><b>Collapse</b></button>
+
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <span class="streak-icon">✦</span>
+            <div><strong id="streak-count">3 day streak</strong><small>Keep your rhythm going.</small></div>
+          </div>
+          <p class="sidebar-note">Small, consistent sessions beat cramming.</p>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim"></div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="open-menu" aria-label="Open menu">☰</button>
+          <button class="home-button" data-view-target="dashboard" aria-label="Return to dashboard" title="Return to dashboard">⌂</button>
+          <div class="breadcrumb" id="breadcrumb"><span>HOME</span><b>Dashboard</b></div>
+          <div class="topbar-tools">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="global-search" type="search" autocomplete="off" placeholder="Search a topic..." aria-label="Search topics" />
+              <div class="search-results" id="search-results" role="listbox"></div>
+            </label>
+            <button class="avatar" id="auth-button" data-action="auth" title="Log in" aria-label="Log in">JM</button>
+          </div>
+        </header>
+        <div id="app" class="view-root"></div>
+      </main>
+    </div>
+
+    <noscript><div class="noscript">The Digital Notebook needs JavaScript to show its interactive study tools.</div></noscript>
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
